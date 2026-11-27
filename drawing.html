@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArtBuddy Drawing Book — Level 1</title>
+<style>
+:root{
+  --ink:#1e2436;
+  --muted:#64748b;
+  --line:#cbd5e1;
+  --bg:#e6ebf3;
+  --paper:#ffffff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+}
+button{
+  cursor:pointer;
+  font:inherit;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+  font-weight:700;
+  transition:transform .1s ease, box-shadow .12s ease;
+}
+button:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(15,23,42,.12)}
+
+.top-nav{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:#ffffff;
+  border-bottom:1.5px solid var(--line);
+  padding:10px 16px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 16px rgba(15,23,42,.06);
+}
+.page-tab{
+  padding:7px 13px;
+  font-size:13px;
+  background:#f8fafc;
+  color:#334155;
+}
+.page-tab.active{
+  background:#1e3a8a;
+  color:#ffffff;
+  border-color:#1e3a8a;
+}
+
+.book-shell{
+  max-width:860px;
+  margin:22px auto 44px;
+  padding:0 14px;
+}
+
+/* COVER CONTAINER WITH YOUR POSTER IMAGE */
+.cover-sheet{
+  display:none;
+  max-width:540px;
+  margin:8px auto;
+  background:#ffffff;
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 18px 42px rgba(15,23,42,.18);
+}
+.cover-sheet.active{display:block}
+.cover-poster-frame{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  border:2px solid #1e3a8a;
+  background:#1e3a8a;
+}
+.cover-poster-img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.cover-controls-card{
+  margin-top:14px;
+  background:#f8fafc;
+  border:1.5px solid #cbd5e1;
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+}
+
+.page-sheet{
+  background:var(--paper);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 12px 34px rgba(15,23,42,.1);
+  display:none;
+}
+.page-sheet.active{display:block}
+
+.lang-switcher-bar{
+  background:#1e3a8a;
+  color:#fff;
+  border-radius:10px;
+  padding:10px 14px;
+  margin-bottom:14px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.lang-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.lang-btn{
+  background:#ffffff;
+  color:#0f172a;
+  border:0;
+  padding:5px 11px;
+  font-size:12px;
+}
+.lang-btn.active-lang{
+  background:#fde047 !important;
+  color:#0f172a !important;
+}
+
+.page-frame{
+  border:2px solid #1e3a8a;
+  border-radius:14px;
+  padding:20px;
+  background:#fff;
+  box-shadow:inset 0 0 0 4px #f8fafc, inset 0 0 0 5px #cbd5e1;
+}
+.page-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:2px solid #1e3a8a;
+  padding-bottom:8px;
+  margin-bottom:14px;
+  font-size:12px;
+  font-weight:800;
+  color:#475569;
+}
+.page-title{
+  margin:0 0 10px;
+  font-size:23px;
+  color:#0f172a;
+  border-left:5px solid #4d5bd4;
+  padding-left:12px;
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px;align-items:center}
+
+@media(max-width:680px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .page-sheet{padding:12px}
+  .page-frame{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="top-nav">
+  <button type="button" class="page-tab active" id="navTab0" onclick="showPage(0)">📘 Cover</button>
+  <button type="button" class="page-tab" id="navTab1" onclick="showPage(1)">1. Book Guide</button>
+  <button type="button" class="page-tab" id="navTab2" onclick="showPage(2)">2. Colour Mixing</button>
+  <button type="button" class="page-tab" id="navTab3" onclick="showPage(3)">3. Colour Fill</button>
+  <button type="button" class="page-tab" id="navTab4" onclick="showPage(4)">4. Drawing Trick</button>
+</header>
+
+<main class="book-shell">
+
+  <!-- PAGE 0: YOUR ARTBUDDY COVER PAGE -->
+  <section class="cover-sheet active" id="page0">
+    <div class="cover-poster-frame">
+      <img src="cover.png" alt="ArtBuddy Drawing Book Level 1 Cover" class="cover-poster-img">
+    </div>
+
+    <div class="cover-controls-card">
+      <div id="covLangTitle" style="font-size:12.5px;color:#334155;margin-bottom:8px;font-weight:800">🌐 Select Book Language:</div>
+      <div class="lang-pills" style="justify-content:center;margin-bottom:14px">
+        <button type="button" class="lang-btn active-lang" id="btnLangEn" onclick="setBookLang('en')">English</button>
+        <button type="button" class="lang-btn" id="btnLangKn" onclick="setBookLang('kn')">ಕನ್ನಡ</button>
+        <button type="button" class="lang-btn" id="btnLangHi" onclick="setBookLang('hi')">हिन्दी</button>
+        <button type="button" class="lang-btn" id="btnLangAr" onclick="setBookLang('ar')">العربية</button>
+        <button type="button" class="lang-btn" id="btnLangMl" onclick="setBookLang('ml')">മലയാളം</button>
+        <button type="button" class="lang-btn" id="btnLangTa" onclick="setBookLang('ta')">தமிழ்</button>
+        <button type="button" class="lang-btn" id="btnLangPa" onclick="setBookLang('pa')">ਪੰਜਾਬੀ</button>
+        <button type="button" class="lang-btn" id="btnLangTe" onclick="setBookLang('te')">తెలుగు</button>
+      </div>
+
+      <button type="button" id="btnOpenBook" onclick="showPage(1)" style="background:#1e3a8a;color:#fde047;border:0;padding:11px 24px;font-size:15px;font-weight:900;border-radius:10px;width:100%">
+        Open Level-1 Drawing Book →
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 1: ROADMAP -->
+  <section class="page-sheet" id="page1">
+    <div class="page-frame">
+      <div class="lang-switcher-bar">
+        <b id="lblLangBar" style="font-size:13px">🌐 Select Book Language:</b>
+        <div class="lang-pills">
+          <button type="button" class="lang-btn active-lang" id="btnLangEn2" onclick="setBookLang('en')">English</button>
+          <button type="button" class="lang-btn" id="btnLangKn2" onclick="setBookLang('kn')">ಕನ್ನಡ</button>
+          <button type="button" class="lang-btn" id="btnLangHi2" onclick="setBookLang('hi')">हिन्दी</button>
+          <button type="button" class="lang-btn" id="btnLangAr2" onclick="setBookLang('ar')">العربية</button>
+          <button type="button" class="lang-btn" id="btnLangMl2" onclick="setBookLang('ml')">മലയാളം</button>
+          <button type="button" class="lang-btn" id="btnLangTa2" onclick="setBookLang('ta')">தமிழ்</button>
+          <button type="button" class="lang-btn" id="btnLangPa2" onclick="setBookLang('pa')">ਪੰਜਾਬੀ</button>
+          <button type="button" class="lang-btn" id="btnLangTe2" onclick="setBookLang('te')">తెలుగు</button>
+        </div>
+      </div>
+
+      <div class="page-header">
+        <span id="p1Tag">LEVEL 1 · BOOK ROADMAP &amp; GUIDE</span>
+        <span id="p1Num">PAGE 01</span>
+      </div>
+
+      <h1 class="page-title" id="p1Title">What is Inside This Book? (Learning Roadmap)</h1>
+      <p id="p1Intro" style="background:#f8fafc;padding:11px 14px;border-radius:8px;border:1px solid #e2e8f0;margin:0 0 14px">This Level-1 painting book is organized into 4 interactive practice pages:</p>
+
+      <div class="grid-2">
+        <div style="background:#f8fafc;border:1.5px solid #93c5fd;border-radius:10px;padding:12px">
+          <span id="c1Badge" style="background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800">Page 01 · Guide</span>
+          <b id="c1Head" style="display:block;margin-top:6px">1. Book Roadmap &amp; Structure</b>
+          <p id="c1Desc" style="margin:4px 0 0;font-size:13px;color:#475569">See what each page teaches and how to move step by step.</p>
+        </div>
+
+        <div style="background:#faf5ff;border:1.5px solid #d8b4fe;border-radius:10px;padding:12px">
+          <span id="c2Badge" style="background:#f3e8ff;color:#6b21a8;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800">Page 02 · Colour Mixing</span>
+          <b id="c2Head" style="display:block;margin-top:6px">2. How to Make New Colours</b>
+          <p id="c2Desc" style="margin:4px 0 0;font-size:13px;color:#475569">Pick 2 colours to see what new shade is created.</p>
+        </div>
+
+        <div style="background:#f0fdfa;border:1.5px solid #5eead4;border-radius:10px;padding:12px">
+          <span id="c3Badge" style="background:#ccfbf1;color:#0f766e;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800">Page 03 · Colour Fill</span>
+          <b id="c3Head" style="display:block;margin-top:6px">3. Sample vs Blank Colour Fill</b>
+          <p id="c3Desc" style="margin:4px 0 0;font-size:13px;color:#475569">Match the sample on 2 separate shapes and the full scene.</p>
+        </div>
+
+        <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:12px">
+          <span id="c4Badge" style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800">Page 04 · Drawing Trick</span>
+          <b id="c4Head" style="display:block;margin-top:6px">4. Cap, T-Shirt &amp; Mug Trick</b>
+          <p id="c4Desc" style="margin:4px 0 0;font-size:13px;color:#475569">Learn the drawing trick above and draw with Pencil/Brush below.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;justify-content:space-between">
+        <button type="button" onclick="showPage(0)">← Cover</button>
+        <button type="button" id="btnNext1" onclick="showPage(2)" style="background:#4d5bd4;color:#fff;border:0;padding:9px 18px">Page 2 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: 2-COLOUR MIXING LAB -->
+  <section class="page-sheet" id="page2">
+    <div class="page-frame" style="border-color:#6d28d9">
+      <div class="page-header" style="border-color:#6d28d9;color:#581c87">
+        <span id="p2Tag">PAGE 02 · SMART COLOUR MIXING LAB</span>
+        <span>PAGE 02</span>
+      </div>
+
+      <h1 class="page-title" id="p2Title" style="border-color:#7c3aed">Mix 2 Colours to Create a New Colour!</h1>
+      <p id="p2Sub" style="color:#475569;margin:0 0 14px">Click Colour 1 and Colour 2 buttons below to test how new colours are formed:</p>
+
+      <div style="background:#faf5ff;border:2px solid #c084fc;border-radius:12px;padding:16px">
+        <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1.25fr;gap:10px;align-items:center;text-align:center">
+          <div style="background:#fff;border:1.5px solid #d8b4fe;border-radius:10px;padding:10px">
+            <b id="pick1Lbl" style="font-size:12px;color:#581c87;display:block;margin-bottom:6px">Pick Colour 1</b>
+            <div id="labCircle1" style="width:52px;height:52px;border-radius:50%;background:#ef4444;margin:0 auto 8px;border:2px solid #cbd5e1"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+              <button type="button" data-col-key="red" onclick="pickMix(1,'red')" style="padding:5px;font-size:11px;background:#fee2e2;color:#991b1b">Red</button>
+              <button type="button" data-col-key="yellow" onclick="pickMix(1,'yellow')" style="padding:5px;font-size:11px;background:#fef9c3;color:#854d0e">Yellow</button>
+              <button type="button" data-col-key="blue" onclick="pickMix(1,'blue')" style="padding:5px;font-size:11px;background:#dbeafe;color:#1e40af">Blue</button>
+              <button type="button" data-col-key="white" onclick="pickMix(1,'white')" style="padding:5px;font-size:11px;background:#f8fafc;color:#1e293b">White</button>
+            </div>
+            <b id="labName1" style="font-size:12px;display:block;margin-top:6px">Red</b>
+          </div>
+
+          <div style="font-size:22px;font-weight:800;color:#6d28d9">+</div>
+
+          <div style="background:#fff;border:1.5px solid #d8b4fe;border-radius:10px;padding:10px">
+            <b id="pick2Lbl" style="font-size:12px;color:#581c87;display:block;margin-bottom:6px">Pick Colour 2</b>
+            <div id="labCircle2" style="width:52px;height:52px;border-radius:50%;background:#eab308;margin:0 auto 8px;border:2px solid #cbd5e1"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+              <button type="button" data-col-key="yellow" onclick="pickMix(2,'yellow')" style="padding:5px;font-size:11px;background:#fef9c3;color:#854d0e">Yellow</button>
+              <button type="button" data-col-key="blue" onclick="pickMix(2,'blue')" style="padding:5px;font-size:11px;background:#dbeafe;color:#1e40af">Blue</button>
+              <button type="button" data-col-key="red" onclick="pickMix(2,'red')" style="padding:5px;font-size:11px;background:#fee2e2;color:#991b1b">Red</button>
+              <button type="button" data-col-key="white" onclick="pickMix(2,'white')" style="padding:5px;font-size:11px;background:#f8fafc;color:#1e293b">White</button>
+            </div>
+            <b id="labName2" style="font-size:12px;display:block;margin-top:6px">Yellow</b>
+          </div>
+
+          <div style="font-size:22px;font-weight:800;color:#6d28d9">=</div>
+
+          <div style="background:#fff;border:2px solid #7c3aed;border-radius:10px;padding:12px">
+            <b id="newColLbl" style="font-size:12px;color:#1e293b;display:block;margin-bottom:6px">New Colour</b>
+            <div id="labResultCircle" style="width:60px;height:60px;border-radius:50%;background:#f97316;margin:0 auto 8px;border:2px solid #cbd5e1"></div>
+            <b id="labResultTitle" style="font-size:14px;color:#c2410c;display:block">Orange</b>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;justify-content:space-between">
+        <button type="button" onclick="showPage(1)">← Page 1</button>
+        <button type="button" onclick="showPage(3)" style="background:#6d28d9;color:#fff;border:0;padding:9px 18px">Page 3 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: SAMPLE VS BLANK + FIXED 2 SHAPES FILL -->
+  <section class="page-sheet" id="page3">
+    <div class="page-frame" style="border-color:#0f766e">
+      <div class="page-header" style="border-color:#0f766e;color:#115e59">
+        <span id="p3Tag">PAGE 03 · SAMPLE VS BLANK COLOUR FILL</span>
+        <span>PAGE 03</span>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#f0fdfa;border:1.5px solid #5eead4;padding:9px 12px;border-radius:10px;margin-bottom:12px">
+        <b id="changeArtLbl" style="font-size:13px;color:#115e59">Change Art:</b>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" id="btnSc1" onclick="changeArtScene('sunriver')" style="background:#0f766e;color:#fff;border:0;padding:6px 11px;font-size:12px">1. Sun &amp; River</button>
+          <button type="button" id="btnSc2" onclick="changeArtScene('house')" style="background:#2563eb;color:#fff;border:0;padding:6px 11px;font-size:12px">2. House &amp; Tree</button>
+          <button type="button" id="btnSc3" onclick="changeArtScene('boat')" style="background:#7c3aed;color:#fff;border:0;padding:6px 11px;font-size:12px">3. Boat &amp; Sea</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px">
+        <div style="border:1.5px solid #cbd5e1;border-radius:10px;padding:8px;background:#f8fafc;text-align:center">
+          <div id="plainLbl" style="font-size:12px;font-weight:800;color:#475569;margin-bottom:5px">Plain Outline</div>
+          <svg id="lvl1PlainBox" viewBox="0 0 260 120" style="width:100%;border-radius:6px;border:1px solid #94a3b8;background:#fff">
+            <rect x="0" y="0" width="260" height="82" fill="#fff" stroke="#64748b"/>
+            <circle cx="130" cy="46" r="15" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+            <polygon points="0,82 70,34 140,82" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+            <polygon points="120,82 190,40 260,82" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+            <rect x="0" y="82" width="260" height="38" fill="#fff" stroke="#334155"/>
+          </svg>
+        </div>
+        <div style="border:1.5px solid #0f766e;border-radius:10px;padding:8px;background:#f0fdfa;text-align:center">
+          <div id="sampleLbl" style="font-size:12px;font-weight:800;color:#0f766e;margin-bottom:5px">Ready Filled Sample</div>
+          <svg id="lvl1SampleBox" viewBox="0 0 260 120" style="width:100%;border-radius:6px;border:1px solid #0f766e;background:#fff">
+            <rect x="0" y="0" width="260" height="82" fill="#f97316"/>
+            <circle cx="130" cy="46" r="15" fill="#fde047"/>
+            <polygon points="0,82 70,34 140,82" fill="#334155"/>
+            <polygon points="120,82 190,40 260,82" fill="#475569"/>
+            <rect x="0" y="82" width="260" height="38" fill="#0284c7"/>
+          </svg>
+        </div>
+      </div>
+
+      <div style="background:#f8fafc;border:2px solid #0f766e;border-radius:12px;padding:12px">
+        <div class="grid-3">
+          <div style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:8px;text-align:center">
+            <b id="d1Lbl" style="font-size:11.5px;display:block;margin-bottom:4px">Shape 1: Sun</b>
+            <svg viewBox="0 0 120 90" style="width:100%;height:85px;background:#f8fafc;border-radius:6px;border:1px dashed #94a3b8">
+              <circle id="shape1Circle" onclick="paintEl(this)" cx="60" cy="45" r="26" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" style="cursor:pointer"/>
+              <polygon id="shape1Roof" onclick="paintEl(this)" points="60,16 20,68 100,68" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" style="cursor:pointer;display:none"/>
+              <polygon id="shape1Sail" onclick="paintEl(this)" points="60,14 26,70 94,70" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" style="cursor:pointer;display:none"/>
+            </svg>
+          </div>
+
+          <div style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:8px;text-align:center">
+            <b id="d2Lbl" style="font-size:11.5px;display:block;margin-bottom:4px">Shape 2: River</b>
+            <svg viewBox="0 0 120 90" style="width:100%;height:85px;background:#f8fafc;border-radius:6px;border:1px dashed #94a3b8">
+              <rect id="shape2River" onclick="paintEl(this)" x="14" y="22" width="92" height="46" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" style="cursor:pointer"/>
+              <circle id="shape2Tree" onclick="paintEl(this)" cx="60" cy="45" r="26" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" style="cursor:pointer;display:none"/>
+              <polygon id="shape2Boat" onclick="paintEl(this)" points="16,32 104,32 88,66 32,66" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" style="cursor:pointer;display:none"/>
+            </svg>
+          </div>
+
+          <div style="background:#fff;border:1.5px solid #0f766e;border-radius:10px;padding:8px;text-align:center">
+            <b id="fullPicLbl" style="font-size:11.5px;color:#0f766e;display:block;margin-bottom:4px">Full Picture (Click Parts to Fill)</b>
+            <svg id="lvl1StudentBox" viewBox="0 0 260 120" style="width:100%;height:105px;border-radius:6px;border:1px solid #94a3b8">
+              <rect onclick="paintEl(this)" x="0" y="0" width="260" height="82" fill="#ffffff" stroke="#64748b" style="cursor:pointer"/>
+              <circle onclick="paintEl(this)" cx="130" cy="46" r="15" fill="#ffffff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/>
+              <polygon onclick="paintEl(this)" points="0,82 70,34 140,82" fill="#ffffff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/>
+              <polygon onclick="paintEl(this)" points="120,82 190,40 260,82" fill="#ffffff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/>
+              <rect onclick="paintEl(this)" x="0" y="82" width="260" height="38" fill="#ffffff" stroke="#334155" style="cursor:pointer"/>
+            </svg>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #cbd5e1">
+          <span id="lvl1CurrentColorBadge" style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;background:#fde047;color:#1e293b">Yellow</span>
+          <button type="button" id="pFillOrange" onclick="chooseFill('#f97316','orange')" style="background:#f97316;color:#fff;border:0;padding:6px 10px;font-size:12px">Orange</button>
+          <button type="button" id="pFillYellow" onclick="chooseFill('#fde047','yellow')" style="background:#fde047;color:#1e293b;border:1px solid #eab308;padding:6px 10px;font-size:12px">Yellow</button>
+          <button type="button" id="pFillBlue" onclick="chooseFill('#0284c7','blue')" style="background:#0284c7;color:#fff;border:0;padding:6px 10px;font-size:12px">Blue</button>
+          <button type="button" id="pFillGreen" onclick="chooseFill('#16a34a','green')" style="background:#16a34a;color:#fff;border:0;padding:6px 10px;font-size:12px">Green</button>
+          <button type="button" id="pFillRed" onclick="chooseFill('#dc2626','red')" style="background:#dc2626;color:#fff;border:0;padding:6px 10px;font-size:12px">Red</button>
+          <button type="button" id="pFillDark" onclick="chooseFill('#334155','dark')" style="background:#334155;color:#fff;border:0;padding:6px 10px;font-size:12px">Dark Grey</button>
+          <button type="button" id="clearLvl1Btn" onclick="clearFillShapes()" style="margin-left:auto;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;padding:6px 10px;font-size:12px">↺ Reset</button>
+        </div>
+        <div id="lvl1Msg" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#0f766e">Pick a colour below and fill the 2 shapes and the full picture.</div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;justify-content:space-between">
+        <button type="button" onclick="showPage(2)">← Page 2</button>
+        <button type="button" onclick="showPage(4)" style="background:#0f766e;color:#fff;border:0;padding:9px 18px">Page 4 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: DRAWING TRICK + PRACTICAL PENCIL & BRUSH PAD -->
+  <section class="page-sheet" id="page4">
+    <div class="page-frame" style="border-color:#b45309">
+      <div class="page-header" style="border-color:#b45309;color:#92400e">
+        <span id="p4Tag">PAGE 04 · DRAWING TRICK &amp; PRACTICAL PAD</span>
+        <span>PAGE 04</span>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#fffbeb;border:1.5px solid #fcd34d;padding:9px 12px;border-radius:10px;margin-bottom:12px">
+        <b id="changeObjLbl" style="font-size:13px;color:#92400e">Select Object:</b>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" id="btnObjCap" onclick="setTrickObj('cap')" style="background:#b45309;color:#fff;border:0;padding:6px 11px;font-size:12px">1. Cap Trick</button>
+          <button type="button" id="btnObjShirt" onclick="setTrickObj('tshirt')" style="background:#2563eb;color:#fff;border:0;padding:6px 11px;font-size:12px">2. T-Shirt Trick</button>
+          <button type="button" id="btnObjMug" onclick="setTrickObj('mug')" style="background:#059669;color:#fff;border:0;padding:6px 11px;font-size:12px">3. Mug Trick</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:center;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:12px;margin-bottom:14px">
+        <div>
+          <b id="trickHeading" style="color:#92400e;font-size:14px;display:block;margin-bottom:6px">🧢 Easy Trick to Draw a Cap (3 Steps):</b>
+          <ol id="trickStepsList" style="margin:0;padding-left:18px;font-size:13px;line-height:1.65;color:#1e293b">
+            <li><b>Trick 1 (Half-Circle Dome):</b> Draw one smooth arc for the top dome.</li>
+            <li><b>Trick 2 (Curved Front Brim):</b> Pull a curved visor out on the right side.</li>
+            <li><b>Trick 3 (Button &amp; Seam):</b> Add a top button and a curved seam line!</li>
+          </ol>
+        </div>
+        <div style="background:#fff;border:1.5px solid #f59e0b;border-radius:10px;padding:8px;text-align:center">
+          <svg id="trickGuideSvg" viewBox="0 0 260 130" style="width:100%;height:125px;display:block">
+            <path d="M75,95 C75,42 185,42 185,95 Z" fill="none" stroke="#4d5bd4" stroke-width="2.5"/>
+            <path d="M165,95 L235,103 C222,115 170,114 140,98" fill="none" stroke="#059669" stroke-width="2.5"/>
+            <circle cx="130" cy="52" r="4" fill="#d97706"/>
+            <path d="M130,55 Q142,75 138,95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div style="border:2px solid #4d5bd4;border-radius:12px;padding:12px;background:#f8fafc">
+        <b id="padHeader" style="font-size:13px;color:#1e3a8a;display:block;margin-bottom:8px">✏️ Practical Drawing Pad — Draw with Pencil &amp; Brush Below</b>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
+          <button type="button" id="btnPadPencil" onclick="setPadTool('pencil')" style="background:#4d5bd4;color:#fff;border:1px solid #4d5bd4;padding:5px 10px;font-size:12px">✏️ Pencil</button>
+          <button type="button" id="btnPadBrush" onclick="setPadTool('brush')" style="background:#fff;color:#1e293b;border:1px solid #cbd5e1;padding:5px 10px;font-size:12px">🖌️ Brush</button>
+          <button type="button" id="btnPadEraser" onclick="setPadTool('eraser')" style="background:#fff;color:#1e293b;border:1px solid #cbd5e1;padding:5px 10px;font-size:12px">🧽 Eraser</button>
+          <button type="button" id="btnPadGuide" onclick="togglePadGuide()" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:5px 10px;font-size:12px">👁️ Guide: ON</button>
+          <button type="button" id="btnPadClear" onclick="clearPadCanvas()" style="margin-left:auto;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;padding:5px 10px;font-size:12px">↺ Clear Pad</button>
+        </div>
+
+        <div style="position:relative;width:100%;height:225px;background:#ffffff;border:2px dashed #94a3b8;border-radius:10px;overflow:hidden">
+          <svg id="padGuideOverlay" viewBox="0 0 400 225" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+            <path d="M110,155 C110,65 290,65 290,155 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>
+            <path d="M255,155 L365,168 C345,188 265,186 215,160" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>
+            <circle cx="200" cy="83" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4"/>
+          </svg>
+          <canvas id="studentDrawCanvas" width="600" height="225" style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none"></canvas>
+        </div>
+        <div id="padTip" style="margin-top:6px;font-size:12px;color:#475569;font-weight:600">Follow the trick above: sketch lightly with Pencil first, then draw bold with Brush!</div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;justify-content:space-between">
+        <button type="button" onclick="showPage(3)">← Page 3</button>
+        <button type="button" onclick="showPage(0)" style="background:#1e3a8a;color:#fff;border:0;padding:9px 18px">📘 Back to Cover</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const BASE_COLS = {
+  en: { red:'Red', yellow:'Yellow', blue:'Blue', white:'White', orange:'Orange', green:'Green', dark:'Dark Grey' },
+  kn: { red:'ಕೆಂಪು', yellow:'ಹಳದಿ', blue:'ನೀಲಿ', white:'ಬಿಳಿ', orange:'ಕಿತ್ತಳೆ', green:'ಹಸಿರು', dark:'ಕಡು ಬೂದು' },
+  hi: { red:'लाल', yellow:'पीला', blue:'नीला', white:'सफ़ेद', orange:'नारंगी', green:'हरा', dark:'गहरा स्लेटी' },
+  ar: { red:'أحمر', yellow:'أصفر', blue:'أزرق', white:'أبيض', orange:'برتقالي', green:'أخضر', dark:'رمادي داكن' },
+  ml: { red:'ചുവപ്പ്', yellow:'മഞ്ഞ', blue:'നീല', white:'വെള്ള', orange:'ഓറഞ്ച്', green:'പച്ച', dark:'കടും ചാരനിറം' },
+  ta: { red:'சிவப்பு', yellow:'மஞ்சள்', blue:'நீலம்', white:'வெள்ளை', orange:'ஆரஞ்சு', green:'பச்சை', dark:'கருஞ்சாம்பல்' },
+  pa: { red:'ਲਾਲ', yellow:'ਪੀਲਾ', blue:'ਨੀਲਾ', white:'ਚਿੱਟਾ', orange:'ਸੰਤਰੀ', green:'ਹਰਾ', dark:'ਗੂੜ੍ਹਾ ਸਲੇਟੀ' },
+  te: { red:'ఎరుపు', yellow:'పసుపు', blue:'నీలం', white:'తెలుపు', orange:'నారింజ', green:'ఆకుపచ్చ', dark:'ముదురు బూడిద' }
+};
+
+const LANG = {
+  en: {
+    tab0:'📘 Cover', tab1:'1. Book Guide', tab2:'2. Colour Mixing', tab3:'3. Colour Fill', tab4:'4. Drawing Trick',
+    covLangTitle:'🌐 Select Book Language:',
+    btnOpenBook:'Open Level-1 Drawing Book →',
+    langBar:'🌐 Select Book Language:',
+    p1Tag:'LEVEL 1 · BOOK ROADMAP & GUIDE', p1Num:'PAGE 01',
+    p1Title:'What is Inside This Book? (Learning Roadmap)',
+    p1Intro:'This Level-1 painting book is organized into 4 interactive practice pages:',
+    c1Badge:'Page 01 · Guide', c1Head:'1. Book Roadmap & Structure', c1Desc:'See what each page teaches and how to move step by step.',
+    c2Badge:'Page 02 · Colour Mixing', c2Head:'2. How to Make New Colours', c2Desc:'Pick 2 colours to see what new shade is created.',
+    c3Badge:'Page 03 · Colour Fill', c3Head:'3. Sample vs Blank Colour Fill', c3Desc:'Match the sample on 2 separate shapes and the full scene.',
+    c4Badge:'Page 04 · Drawing Trick', c4Head:'4. Cap, T-Shirt & Mug Trick', c4Desc:'Learn the drawing trick above and draw with Pencil/Brush below.',
+    p2Tag:'PAGE 02 · SMART COLOUR MIXING LAB', p2Title:'Mix 2 Colours to Create a New Colour!',
+    p2Sub:'Click Colour 1 and Colour 2 buttons below to test how new colours are formed:',
+    pick1:'Pick Colour 1', pick2:'Pick Colour 2', newCol:'New Colour',
+    p3Tag:'PAGE 03 · SAMPLE VS BLANK COLOUR FILL', changeArt:'Change Art:',
+    sc1:'1. Sun & River', sc2:'2. House & Tree', sc3:'3. Boat & Sea',
+    plainLbl:'Plain Outline', sampleLbl:'Ready Filled Sample',
+    sh1Sun:'Shape 1: Sun', sh2Riv:'Shape 2: River', sh1Roof:'Shape 1: Roof', sh2Tree:'Shape 2: Tree', sh1Sail:'Shape 1: Sail', sh2Boat:'Shape 2: Boat',
+    fullPicLbl:'Full Picture (Click Parts to Fill)', clearBtn:'↺ Reset',
+    p3Hint:'Pick a colour below and fill the 2 shapes and the full picture.',
+    p4Tag:'PAGE 04 · DRAWING TRICK & PRACTICAL PAD', changeObj:'Select Object:',
+    objCap:'1. Cap Trick', objShirt:'2. T-Shirt Trick', objMug:'3. Mug Trick',
+    padHeader:'✏️ Practical Drawing Pad — Draw with Pencil & Brush Below',
+    guideOn:'👁️ Guide: ON', guideOff:'👁️ Guide: OFF', clearPad:'↺ Clear Pad',
+    padTip:'Follow the trick above: sketch lightly with Pencil first, then draw bold with Brush!'
+  },
+  kn: {
+    tab0:'📘 ಮುಖಪುಟ', tab1:'1. ಪುಸ್ತಕದ ಮಾರ್ಗದರ್ಶಿ', tab2:'2. ಬಣ್ಣ ತಯಾರಿಸುವ ವಿಧಾನ', tab3:'3. ಮಾದರಿ ಬಣ್ಣ ತುಂಬುವುದು', tab4:'4. ಡ್ರಾಯಿಂಗ್ ಟ್ರಿಕ್',
+    covLangTitle:'🌐 ಪುಸ್ತಕದ ಭಾಷೆ ಆರಿಸಿ:',
+    btnOpenBook:'ಹಂತ-1 ಡ್ರಾಯಿಂಗ್ ಪುಸ್ತಕ ತೆರೆಯಿರಿ →',
+    langBar:'🌐 ಪುಸ್ತಕದ ಭಾಷೆ ಆರಿಸಿ:',
+    p1Tag:'ಹಂತ 1 (LEVEL 1) · ಪುಸ್ತಕದ ಮಾರ್ಗದರ್ಶಿ', p1Num:'ಪುಟ 01',
+    p1Title:'ಈ ಪುಸ್ತಕದಲ್ಲಿ ಏನಿದೆ? (ಸಂಪೂರ್ಣ ಕಲಿಕಾ ನಕ್ಷೆ)',
+    p1Intro:'ಚಿತ್ರಕಲೆಯನ್ನು ಮೊದಲಿನಿಂದ ಸರಳವಾಗಿ ಕಲಿಯಲು ಈ ಹಂತ-1 ಪುಸ್ತಕವನ್ನು 4 ಪುಟಗಳಾಗಿ ವಿಂಗಡಿಸಲಾಗಿದೆ:',
+    c1Badge:'ಪುಟ 01 · ನಕ್ಷೆ', c1Head:'1. ಪುಸ್ತಕದ ಮಾರ್ಗದರ್ಶಿ', c1Desc:'ಯಾವ ಪುಟದಲ್ಲಿ ಏನು ಕಲಿಯುತ್ತೀರಿ ಎಂಬ ಮಾಹಿತಿ.',
+    c2Badge:'ಪುಟ 02 · Colour Mixing', c2Head:'2. ಬಣ್ಣ ತಯಾರಿಸುವ ವಿಧಾನ', c2Desc:'2 ಬಣ್ಣಗಳನ್ನು ಆರಿಸಿ ಹೊಸ ಬಣ್ಣ ತಯಾರಿಸುವುದು.',
+    c3Badge:'ಪುಟ 03 · Colour Fill', c3Head:'3. ಮಾದರಿ ನೋಡಿ ಬಣ್ಣ ತುಂಬುವುದು', c3Desc:'2 ಆಕಾರಗಳು ಮತ್ತು ಪೂರ್ಣ ಚಿತ್ರದಲ್ಲಿ ಬಣ್ಣ ತುಂಬುವುದು.',
+    c4Badge:'ಪುಟ 04 · Drawing Trick', c4Head:'4. Cap, T-Shirt & Mug ಟ್ರಿಕ್', c4Desc:'ಟ್ರಿಕ್ ನೋಡಿ ಪೆನ್ಸಿಲ್/ಬ್ರಷ್ ಪ್ಯಾಡ್‌ನಲ್ಲಿ ಬಿಡಿಸಿ.',
+    p2Tag:'ಪುಟ 02 · ಬಣ್ಣ ಮಿಶ್ರಣ ಪ್ರಯೋಗಾಲಯ', p2Title:'2 ಬಣ್ಣಗಳನ್ನು ಬೆರೆಸಿ ಹೊಸ ಬಣ್ಣ ತಯಾರಿಸಿ!',
+    p2Sub:'ಬಣ್ಣ 1 ಮತ್ತು ಬಣ್ಣ 2 ಬಟನ್‌ಗಳ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ:',
+    pick1:'ಬಣ್ಣ 1 ಆರಿಸಿ', pick2:'ಬಣ್ಣ 2 ಆರಿಸಿ', newCol:'ಹೊಸ ಬಣ್ಣ',
+    p3Tag:'ಪುಟ 03 · ಮಾದರಿ ನೋಡಿ ಬಣ್ಣ ತುಂಬುವುದು', changeArt:'ಚಿತ್ರ ಬದಲಾಯಿಸಿ:',
+    sc1:'1. ಸೂರ್ಯ & ನದಿ', sc2:'2. ಮನೆ & ಮರ', sc3:'3. ದೋಣಿ & ಕಡಲು',
+    plainLbl:'ಖಾಲಿ ರೇಖಾಚಿತ್ರ (Plain)', sampleLbl:'ಬಣ್ಣ ತುಂಬಿದ ಮಾದರಿ (Sample)',
+    sh1Sun:'ಆಕಾರ 1: ಸೂರ್ಯ', sh2Riv:'ಆಕಾರ 2: ನದಿ', sh1Roof:'ಆಕಾರ 1: ಛಾವಣಿ', sh2Tree:'ಆಕಾರ 2: ಮರ', sh1Sail:'ಆಕಾರ 1: ಹಾಯಿ', sh2Boat:'ಆಕಾರ 2: ದೋಣಿ',
+    fullPicLbl:'ಪೂರ್ಣ ಚಿತ್ರ (Click Parts to Fill)', clearBtn:'↺ ಖಾಲಿ ಮಾಡಿ',
+    p3Hint:'ಬಣ್ಣ ಆರಿಸಿ ಮೇಲಿನ 2 ಆಕಾರಗಳು ಮತ್ತು ಪೂರ್ಣ ಚಿತ್ರದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.',
+    p4Tag:'ಪುಟ 04 · ಡ್ರಾಯಿಂಗ್ ಟ್ರಿಕ್ ಮತ್ತು ಪ್ಯಾಡ್', changeObj:'ವಸ್ತು ಆರಿಸಿ:',
+    objCap:'1. Cap ಟ್ರಿಕ್', objShirt:'2. T-Shirt ಟ್ರಿಕ್', objMug:'3. Mug ಟ್ರಿಕ್',
+    padHeader:'✏️ ಕೆಳಗೆ ಪೆನ್ಸಿಲ್ / ಬ್ರಷ್ ಬಳಸಿ ಸ್ವತಃ ಬಿಡಿಸಿ',
+    guideOn:'👁️ Guide: ON', guideOff:'👁️ Guide: OFF', clearPad:'↺ Clear Pad',
+    padTip:'ಮೇಲಿನ ಟ್ರಿಕ್ ನೋಡಿ, ಪೆನ್ಸಿಲ್‌ನಿಂದ ಹಗುರ ಗೆರೆ ಎಳೆದು ಬ್ರಷ್‌ನಿಂದ ದಪ್ಪ ಮಾಡಿ!'
+  },
+  hi: {
+    tab0:'📘 कवर पेज', tab1:'1. पुस्तक गाइड', tab2:'2. रंग मिलाना', tab3:'3. रंग भरना', tab4:'4. ड्रॉइंग ट्रिक',
+    covLangTitle:'🌐 पुस्तक की भाषा चुनें:',
+    btnOpenBook:'लेवल-1 ड्रॉइंग बुक खोलें →',
+    langBar:'🌐 पुस्तक की भाषा चुनें:',
+    p1Tag:'लेवल 1 · पुस्तक मार्गदर्शिका', p1Num:'पृष्ठ 01',
+    p1Title:'इस पुस्तक में क्या सीखने को मिलेगा?',
+    p1Intro:'पेंटिंग सीखने के लिए इस लेवल-1 पुस्तक को 4 पेजों में बनाया गया है:',
+    c1Badge:'पृष्ठ 01 · गाइड', c1Head:'1. पुस्तक का नक्शा', c1Desc:'किस पेज पर क्या सिखाया गया है इसकी जानकारी।',
+    c2Badge:'पृष्ठ 02 · Colour Mixing', c2Head:'2. 2 रंग मिलाकर नया रंग बनाना', c2Desc:'दो रंग चुनें और नया रंग बनते देखें।',
+    c3Badge:'पृष्ठ 03 · Colour Fill', c3Head:'3. नमूना देखकर रंग भरना', c3Desc:'2 शेप्स और पूरे चित्र में रंग भरें।',
+    c4Badge:'पृष्ठ 04 · Drawing Trick', c4Head:'4. Cap, T-Shirt और Mug ट्रिक', c4Desc:'ट्रिक देखें और पेंसिल/ब्रश पैड पर बनाएं।',
+    p2Tag:'पृष्ठ 02 · कलर मिक्सिंग लैब', p2Title:'2 रंग मिलाकर नया रंग तैयार करें!',
+    p2Sub:'रंग 1 और रंग 2 चुनें और नया रंग देखें:',
+    pick1:'रंग 1 चुनें', pick2:'रंग 2 चुनें', newCol:'नया रंग',
+    p3Tag:'पृष्ठ 03 · नमूना देखकर रंग भरना', changeArt:'चित्र बदलें:',
+    sc1:'1. सूरज और नदी', sc2:'2. घर और पेड़', sc3:'3. नाव और समुद्र',
+    plainLbl:'खाली रेखाचित्र (Plain)', sampleLbl:'रंग भरा नमूना (Sample)',
+    sh1Sun:'आकार 1: सूरज', sh2Riv:'आकार 2: नदी', sh1Roof:'आकार 1: छत', sh2Tree:'आकार 2: पेड़', sh1Sail:'आकार 1: पाल', sh2Boat:'आकार 2: नाव',
+    fullPicLbl:'पूरा चित्र (क्लिक कर रंग भरें)', clearBtn:'↺ खाली करें',
+    p3Hint:'रंग चुनें और 2 शेप्स तथा पूरे चित्र में रंग भरें।',
+    p4Tag:'पृष्ठ 04 · ड्रॉइंग ट्रिक और पैड', changeObj:'वस्तु चुनें:',
+    objCap:'1. Cap ट्रिक', objShirt:'2. T-Shirt ट्रिक', objMug:'3. Mug ट्रिक',
+    padHeader:'✏️ नीचे पेंसिल और ब्रश से खुद बनाएं',
+    guideOn:'👁️ Guide: ON', guideOff:'👁️ Guide: OFF', clearPad:'↺ Clear Pad',
+    padTip:'ऊपर की ट्रिक देखें: पहले Pencil से हल्की लाइन खींचें, फिर Brush से बनाएं!'
+  },
+  ar: {
+    tab0:'📘 الغلاف', tab1:'1. دليل الكتاب', tab2:'2. مزج الألوان', tab3:'3. تلوين الأشكال', tab4:'4. حيلة الرسم',
+    covLangTitle:'🌐 اختر لغة الكتاب:',
+    btnOpenBook:'افتح كتاب الرسم المستوى 1 ←',
+    langBar:'🌐 اختر لغة الكتاب:',
+    p1Tag:'المستوى 1 · خريطة الكتاب', p1Num:'صفحة 01',
+    p1Title:'ماذا ستتعلم في هذا الكتاب؟',
+    p1Intro:'ينقسم هذا الكتاب إلى 4 صفحات تفاعلية:',
+    c1Badge:'صفحة 01 · دليل', c1Head:'1. خريطة الكتاب', c1Desc:'محتوى كل صفحة وخطوات التعلم.',
+    c2Badge:'صفحة 02 · مزج الألوان', c2Head:'2. صنع لون جديد', c2Desc:'اختر لونين لترى اللون الجديد.',
+    c3Badge:'صفحة 03 · تلوين', c3Head:'3. التلوين حسب النموذج', c3Desc:'لون الشكلين والرسمة الكاملة.',
+    c4Badge:'صفحة 04 · حيلة الرسم', c4Head:'4. حيلة رسم القبعة والقميص', c4Desc:'تعلم الحيلة وارسم بالأسفل.',
+    p2Tag:'صفحة 02 · مختبر الألوان', p2Title:'امزج لونين لصنع لون جديد!',
+    p2Sub:'اضغط على اللون 1 واللون 2 بالأسفل:',
+    pick1:'اللون 1', pick2:'اللون 2', newCol:'اللون الجديد',
+    p3Tag:'صفحة 03 · التلوين حسب النموذج', changeArt:'تغيير الرسمة:',
+    sc1:'1. الشمس والنهر', sc2:'2. البيت والشجرة', sc3:'3. القارب والبحر',
+    plainLbl:'رسم فارغ', sampleLbl:'نموذج ملون',
+    sh1Sun:'شكل 1: الشمس', sh2Riv:'شكل 2: النهر', sh1Roof:'شكل 1: السقف', sh2Tree:'شكل 2: الشجرة', sh1Sail:'شكل 1: الشراع', sh2Boat:'شكل 2: القارب',
+    fullPicLbl:'الرسمة الكاملة', clearBtn:'↺ تفريغ',
+    p3Hint:'اختر لوناً ثم انقر على الأشكال للتلوين.',
+    p4Tag:'صفحة 04 · حيلة الرسم واللوحة', changeObj:'اختر الشكل:',
+    objCap:'1. حيلة القبعة', objShirt:'2. حيلة القميص', objMug:'3. حيلة الكوب',
+    padHeader:'✏️ لوحة الرسم العملية',
+    guideOn:'👁️ الدليل: تشغيل', guideOff:'👁️ الدليل: إيقاف', clearPad:'↺ مسح اللوحة',
+    padTip:'ارسم بالقلم أولاً ثم بالفرشاة!'
+  },
+  ml: {
+    tab0:'📘 കവർ', tab1:'1. ഗൈഡ്', tab2:'2. നിറം കൂട്ടൽ', tab3:'3. നിറം നൽകൽ', tab4:'4. വരയ്ക്കൽ വിദ്യ',
+    covLangTitle:'🌐 ഭാഷ തിരഞ്ഞെടുക്കുക:',
+    btnOpenBook:'ലെവൽ-1 പുസ്തകം തുറക്കുക →',
+    langBar:'🌐 ഭാഷ തിരഞ്ഞെടുക്കുക:',
+    p1Tag:'ലെവൽ 1 · രൂപരേഖ', p1Num:'പേജ് 01',
+    p1Title:'ഈ പുസ്തകത്തിൽ എന്താണുള്ളത്?',
+    p1Intro:'4 പ്രായോഗിക പേജുകളുള്ള ലെവൽ-1 പുസ്തകം:',
+    c1Badge:'പേജ് 01', c1Head:'1. പുസ്തക രൂപരേഖ', c1Desc:'ഓരോ പേജിലും എന്താണ് പഠിക്കുന്നത്.',
+    c2Badge:'പേജ് 02', c2Head:'2. പുതിയ നിറം ഉണ്ടാക്കാം', c2Desc:'രണ്ട് നിറങ്ങൾ ചേർത്ത് പുതിയ നിറം.',
+    c3Badge:'പേജ് 03', c3Head:'3. മാതൃക നോക്കി നിറം നൽകാം', c3Desc:'രൂപങ്ങളിലും ചിത്രത്തിലും നിറം നൽകുക.',
+    c4Badge:'പേജ് 04', c4Head:'4. Cap, T-Shirt & Mug വിദ്യ', c4Desc:'വിദ്യ കണ്ട് താഴെ വരയ്ക്കുക.',
+    p2Tag:'പേജ് 02 · കളർ മിക്സിംഗ് ലാബ്', p2Title:'2 നിറങ്ങൾ ചേർത്ത് പുതിയ നിറം!',
+    p2Sub:'നിറം 1, നിറം 2 തിരഞ്ഞെടുക്കുക:',
+    pick1:'നിറം 1', pick2:'നിറം 2', newCol:'പുതിയ നിറം',
+    p3Tag:'പേജ് 03 · നിറം നൽകൽ', changeArt:'ചിത്രം മാറ്റുക:',
+    sc1:'1. സൂര്യനും നദിയും', sc2:'2. വീടും മരവും', sc3:'3. വഞ്ചിയും കടലും',
+    plainLbl:'ഒഴിഞ്ഞ രൂപരേഖ', sampleLbl:'നിറം നൽകിയ മാതൃക',
+    sh1Sun:'രൂപം 1: സൂര്യൻ', sh2Riv:'രൂപം 2: നദി', sh1Roof:'രൂപം 1: മേൽക്കൂര', sh2Tree:'രൂപം 2: മരം', sh1Sail:'രൂപം 1: പായ്', sh2Boat:'രൂപം 2: വഞ്ചി',
+    fullPicLbl:'പൂർണ്ണ ചിത്രം', clearBtn:'↺ ഒഴിയാക്കുക',
+    p3Hint:'നിറം തിരഞ്ഞെടുത്ത് ക്ലിക്ക് ചെയ്യുക.',
+    p4Tag:'പേജ് 04 · വരയ്ക്കൽ വിദ്യ', changeObj:'വസ്തു തിരഞ്ഞെടുക്കുക:',
+    objCap:'1. Cap വിദ്യ', objShirt:'2. T-Shirt വിദ്യ', objMug:'3. Mug വിദ്യ',
+    padHeader:'✏️ പ്രായോഗിക ഡ്രോയിംഗ് പാഡ്',
+    guideOn:'👁️ Guide: ON', guideOff:'👁️ Guide: OFF', clearPad:'↺ Clear Pad',
+    padTip:'ആദ്യം പെൻസിൽ കൊണ്ടും പിന്നെ ബ്രഷ് കൊണ്ടും വരയ്ക്കുക!'
+  },
+  ta: {
+    tab0:'📘 அட்டைப்படம்', tab1:'1. வழிகாட்டி', tab2:'2. வண்ணக் கலவை', tab3:'3. வண்ணம் தீட்டல்', tab4:'4. வரையும் தந்திரம்',
+    covLangTitle:'🌐 மொழியைத் தேர்ந்தெடுக்கவும்:',
+    btnOpenBook:'நிலை-1 புத்தகத்தைத் திற →',
+    langBar:'🌐 புத்தக மொழியைத் தேர்ந்தெடுக்கவும்:',
+    p1Tag:'நிலை 1 · வழிகாட்டி', p1Num:'பக்கம் 01',
+    p1Title:'இந்தப் புத்தகத்தில் என்ன கற்கலாம்?',
+    p1Intro:'4 பயிற்சிப் பக்கங்களுடன் நிலை-1 புத்தகம்:',
+    c1Badge:'பக்கம் 01', c1Head:'1. புத்தக வரைபடம்', c1Desc:'ஒவ்வொரு பக்கத்திலும் என்ன கற்கலாம்.',
+    c2Badge:'பக்கம் 02', c2Head:'2. புதிய வண்ணம்', c2Desc:'இரண்டு வண்ணங்களைச் சேர்த்து புதிய வண்ணம்.',
+    c3Badge:'பக்கம் 03', c3Head:'3. மாதிரி வண்ணம்', c3Desc:'வடிவங்களிலும் படத்திலும் வண்ணம் தீட்டுக.',
+    c4Badge:'பக்கம் 04', c4Head:'4. Cap, T-Shirt & Mug', c4Desc:'தந்திரம் பார்த்து கீழே வரைக.',
+    p2Tag:'பக்கம் 02 · வண்ணக் கலவை', p2Title:'2 வண்ணங்களைக் கலந்து புதிய வண்ணம்!',
+    p2Sub:'வண்ணம் 1 மற்றும் வண்ணம் 2 தேர்வு செய்க:',
+    pick1:'வண்ணம் 1', pick2:'வண்ணம் 2', newCol:'புதிய வண்ணம்',
+    p3Tag:'பக்கம் 03 · வண்ணம் தீட்டுதல்', changeArt:'படத்தை மாற்று:',
+    sc1:'1. சூரியன் & ஆறு', sc2:'2. வீடு & மரம்', sc3:'3. படகு & கடல்',
+    plainLbl:'வெற்றுப் படம்', sampleLbl:'வண்ண மாதிரி',
+    sh1Sun:'வடிவம் 1: சூரியன்', sh2Riv:'வடிவம் 2: ஆறு', sh1Roof:'வடிவம் 1: கூரை', sh2Tree:'வடிவம் 2: மரம்', sh1Sail:'வடிவம் 1: பாய்மரம்', sh2Boat:'வடிவம் 2: படகு',
+    fullPicLbl:'முழுப் படம்', clearBtn:'↺ அழி',
+    p3Hint:'வண்ணத்தைத் தேர்ந்தெடுத்து கிளிக் செய்க.',
+    p4Tag:'பக்கம் 04 · வரையும் தந்திரம்', changeObj:'பொருளைத் தேர்ந்தெடு:',
+    objCap:'1. Cap தந்திரம்', objShirt:'2. T-Shirt தந்திரம்', objMug:'3. Mug தந்திரம்',
+    padHeader:'✏️ பயிற்சி வரைபடம்',
+    guideOn:'👁️ Guide: ON', guideOff:'👁️ Guide: OFF', clearPad:'↺ Clear Pad',
+    padTip:'முதலில் பென்சிலால் வரைந்து பின் பிரஷ் பயன்படுத்துக!'
+  },
+  pa: {
+    tab0:'📘 ਕਵਰ ਪੇਜ', tab1:'1. ਪੁਸਤਕ ਗਾਈਡ', tab2:'2. ਰੰਗ ਮਿਲਾਉਣਾ', tab3:'3. ਰੰਗ ਭਰਨਾ', tab4:'4. ਡਰਾਇੰਗ ਟ੍ਰਿਕ',
+    covLangTitle:'🌐 ਭਾਸ਼ਾ ਚੁਣੋ:',
+    btnOpenBook:'ਲੈਵਲ-1 ਬੁੱਕ ਖੋਲ੍ਹੋ →',
+    langBar:'🌐 ਪੁਸਤਕ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ:',
+    p1Tag:'ਲੈਵਲ 1 · ਨਕਸ਼ਾ', p1Num:'ਪੰਨਾ 01',
+    p1Title:'ਇਸ ਪੁਸਤਕ ਵਿੱਚ ਕੀ ਸਿੱਖਣ ਨੂੰ ਮਿਲੇਗਾ?',
+    p1Intro:'4 ਅਭਿਆਸ ਪੰਨਿਆਂ ਵਾਲੀ ਲੈਵਲ-1 ਪੁਸਤਕ:',
+    c1Badge:'ਪੰਨਾ 01', c1Head:'1. ਪੁਸਤਕ ਦਾ ਨਕਸ਼ਾ', c1Desc:'ਹਰ ਪੰਨੇ ਵਿੱਚ ਕੀ ਸਿਖਾਇਆ ਗਿਆ ਹੈ।',
+    c2Badge:'ਪੰਨਾ 02', c2Head:'2. ਨਵਾਂ ਰੰਗ ਬਣਾਉਣਾ', c2Desc:'ਦੋ ਰੰਗ ਚੁਣੋ ਅਤੇ ਨਵਾਂ ਰੰਗ ਦੇਖੋ।',
+    c3Badge:'ਪੰਨਾ 03', c3Head:'3. ਨਮੂਨਾ ਦੇਖ ਕੇ ਰੰਗ ਭਰਨਾ', c3Desc:'ਆਕਾਰਾਂ ਅਤੇ ਪੂਰੀ ਤਸਵੀਰ ਵਿੱਚ ਰੰਗ ਭਰੋ।',
+    c4Badge:'ਪੰਨਾ 04', c4Head:'4. Cap, T-Shirt ਅਤੇ Mug ਟ੍ਰਿਕ', c4Desc:'ਟ੍ਰਿਕ ਦੇਖੋ ਅਤੇ ਪੈਨਸਿਲ/ਬੁਰਸ਼ ਪੈਡ ਉੱਤੇ ਬਣਾਓ।',
+    p2Tag:'ਪੰਨਾ 02 · ਕਲਰ ਮਿਕਸਿੰਗ ਲੈਬ', p2Title:'2 ਰੰਗ ਮਿਲਾ ਕੇ ਨਵਾਂ ਰੰਗ ਬਣਾਓ!',
+    p2Sub:'ਰੰਗ 1 ਅਤੇ ਰੰਗ 2 ਚੁਣੋ:',
+    pick1:'ਰੰਗ 1', pick2:'ਰੰਗ 2', newCol:'ਨਵਾਂ ਰੰਗ',
+    p3Tag:'ਪੰਨਾ 03 · ਰੰਗ ਭਰਨਾ', changeArt:'ਤਸਵੀਰ ਬਦਲੋ:',
+    sc1:'1. ਸੂਰਜ ਅਤੇ ਨਦੀ', sc2:'2. ਘਰ ਅਤੇ ਰੁੱਖ', sc3:'3. ਕਿਸ਼ਤੀ ਅਤੇ ਸਮੁੰਦਰ',
+    plainLbl:'ਖਾਲੀ ਰੂਪ-ਰੇਖਾ', sampleLbl:'ਰੰਗ ਭਰਿਆ ਨਮੂਨਾ',
+    sh1Sun:'ਆਕਾਰ 1: ਸੂਰਜ', sh2Riv:'ਆਕਾਰ 2: ਨਦੀ', sh1Roof:'ਆਕਾਰ 1: ਛੱਤ', sh2Tree:'ਆਕਾਰ 2: ਰੁੱਖ', sh1Sail:'ਆਕਾਰ 1: ਬਾਦਬਾਨ', sh2Boat:'ਆਕਾਰ 2: ਕਿਸ਼ਤੀ',
+    fullPicLbl:'ਪੂਰੀ ਤਸਵੀਰ', clearBtn:'↺ ਸਾਫ਼ ਕਰੋ',
+    p3Hint:'ਰੰਗ ਚੁਣੋ ਅਤੇ ਕਲਿੱਕ ਕਰੋ।',
+    p4Tag:'ਪੰਨਾ 04 · ਡਰਾਇੰਗ ਟ੍ਰਿਕ', changeObj:'ਚੀਜ਼ ਚੁਣੋ:',
+    objCap:'1. Cap ਟ੍ਰਿਕ', objShirt:'2. T-Shirt ਟ੍ਰਿਕ', objMug:'3. Mug ਟ੍ਰਿਕ',
+    padHeader:'✏️ ਪ੍ਰੈਕਟੀਕਲ ਡਰਾਇੰਗ ਪੈਡ',
+    guideOn:'👁️ Guide: ON', guideOff:'👁️ Guide: OFF', clearPad:'↺ Clear Pad',
+    padTip:'ਪਹਿਲਾਂ ਪੈਨਸਿਲ ਨਾਲ ਹਲਕੀ ਲਾਈਨ ਖਿੱਚੋ, ਫਿਰ ਬੁਰਸ਼ ਨਾਲ ਬਣਾਓ!'
+  },
+  te: {
+    tab0:'📘 కవర్', tab1:'1. మార్గదర్శి', tab2:'2. రంగులు కలపడం', tab3:'3. రంగులు నింపడం', tab4:'4. డ్రాయింగ్ ట్రిక్',
+    covLangTitle:'🌐 భాష ఎంచుకోండి:',
+    btnOpenBook:'లెవల్-1 పుస్తకం తెరవండి →',
+    langBar:'🌐 పుస్తక భాషను ఎంచుకోండి:',
+    p1Tag:'లెవల్ 1 · నక్షా', p1Num:'పేజీ 01',
+    p1Title:'ఈ పుస్తకంలో ఏమి నేర్చుకోవచ్చు?',
+    p1Intro:'4 ప్రాక్టికల్ పేజీలతో లెవల్-1 పుస్తకం:',
+    c1Badge:'పేజీ 01', c1Head:'1. పుస్తక నక్షా', c1Desc:'ప్రతి పేజీలో ఏమి నేర్చుకుంటారు.',
+    c2Badge:'పేజీ 02', c2Head:'2. కొత్త రంగు', c2Desc:'రెండు రంగులు కలిపి కొత్త రంగు.',
+    c3Badge:'పేజీ 03', c3Head:'3. నమూనా రంగు నింపడం', c3Desc:'ఆకృతులు మరియు చిత్రంలో రంగు నింపండి.',
+    c4Badge:'పేజీ 04', c4Head:'4. Cap, T-Shirt & Mug ట్రిక్', c4Desc:'ట్రిక్ చూసి కింద గీయండి.',
+    p2Tag:'పేజీ 02 · కలర్ మిక్సింగ్', p2Title:'2 రంగులు కలిపి కొత్త రంగు!',
+    p2Sub:'రంగు 1 మరియు రంగు 2 ఎంచుకోండి:',
+    pick1:'రంగు 1', pick2:'రంగు 2', newCol:'కొత్త రంగు',
+    p3Tag:'పేజీ 03 · రంగులు నింపడం', changeArt:'చిత్రం మార్చండి:',
+    sc1:'1. సూర్యుడు & నది', sc2:'2. ఇల్లు & చెట్టు', sc3:'3. పడవ & సముద్రం',
+    plainLbl:'ఖాళీ రేఖాచిత్రం', sampleLbl:'రంగు నమూనా',
+    sh1Sun:'ఆకారం 1: సూర్యుడు', sh2Riv:'ఆకారం 2: నది', sh1Roof:'ఆకారం 1: పైకప్పు', sh2Tree:'ఆకారం 2: చెట్టు', sh1Sail:'ఆకారం 1: తెరచాప', sh2Boat:'ఆకారం 2: పడవ',
+    fullPicLbl:'పూర్తి చిత్రం', clearBtn:'↺ ఖాళీ చేయండి',
+    p3Hint:'రంగు ఎంచుకుని క్లిక్ చేయండి.',
+    p4Tag:'పేజీ 04 · డ్రాయింగ్ ట్రిక్', changeObj:'వస్తువు ఎంచుకోండి:',
+    objCap:'1. Cap ట్రిక్', objShirt:'2. T-Shirt ట్రిక్', objMug:'3. Mug ట్రిక్',
+    padHeader:'✏️ ప్రాక్టికల్ డ్రాయింగ్ ప్యాడ్',
+    guideOn:'👁️ Guide: ON', guideOff:'👁️ Guide: OFF', clearPad:'↺ Clear Pad',
+    padTip:'మొదట పెన్సిల్‌తో గీసి తర్వాత బ్రష్‌తో గీయండి!'
+  }
+};
+
+const TRICK = {
+  cap: {
+    en:{title:'🧢 Easy Trick to Draw a Cap (3 Steps):',steps:['<b>Trick 1:</b> Draw a half-circle dome.','<b>Trick 2:</b> Add a curved front visor/brim.','<b>Trick 3:</b> Add a top button and seam line!'],guide:'<path d="M75,95 C75,42 185,42 185,95 Z" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M165,95 L235,103 C222,115 170,114 140,98" fill="none" stroke="#059669" stroke-width="2.5"/><circle cx="130" cy="52" r="4" fill="#d97706"/><path d="M130,55 Q142,75 138,95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4"/>',bg:'<path d="M110,155 C110,65 290,65 290,155 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M255,155 L365,168 C345,188 265,186 215,160" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><circle cx="200" cy="83" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4"/>'},
+    kn:{title:'🧢 Cap ಬಿಡಿಸುವ ಸುಲಭ ಟ್ರಿಕ್ (3 Steps):',steps:['<b>1:</b> ಅರ್ಧ ವೃತ್ತ ಎಳೆಯಿರಿ.','<b>2:</b> ಮುಂದಿನ ಬಾಗಿದ ಅಂಚು ಸೇರಿಸಿ.','<b>3:</b> ಮೇಲೆ ಬಟನ್ ಮತ್ತು ಗೆರೆ ಎಳೆಯಿರಿ!'],guide:'<path d="M75,95 C75,42 185,42 185,95 Z" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M165,95 L235,103 C222,115 170,114 140,98" fill="none" stroke="#059669" stroke-width="2.5"/><circle cx="130" cy="52" r="4" fill="#d97706"/><path d="M130,55 Q142,75 138,95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4"/>',bg:'<path d="M110,155 C110,65 290,65 290,155 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M255,155 L365,168 C345,188 265,186 215,160" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><circle cx="200" cy="83" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4"/>'},
+    hi:{title:'🧢 Cap बनाने की आसान ट्रिक (3 Steps):',steps:['<b>1:</b> आधा गोला बनाएं।','<b>2:</b> आगे का मुड़ा हिस्सा जोड़ें।','<b>3:</b> ऊपर बटन और लाइन खींचें!'],guide:'<path d="M75,95 C75,42 185,42 185,95 Z" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M165,95 L235,103 C222,115 170,114 140,98" fill="none" stroke="#059669" stroke-width="2.5"/><circle cx="130" cy="52" r="4" fill="#d97706"/><path d="M130,55 Q142,75 138,95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4"/>',bg:'<path d="M110,155 C110,65 290,65 290,155 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M255,155 L365,168 C345,188 265,186 215,160" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><circle cx="200" cy="83" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4"/>'},
+    ar:{title:'🧢 طريقة رسم القبعة:',steps:['<b>1:</b> ارسم نصف دائرة.','<b>2:</b> أضف المقدمة المنحنية.','<b>3:</b> أضف الزر والخط!'],guide:'<path d="M75,95 C75,42 185,42 185,95 Z" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M165,95 L235,103 C222,115 170,114 140,98" fill="none" stroke="#059669" stroke-width="2.5"/><circle cx="130" cy="52" r="4" fill="#d97706"/><path d="M130,55 Q142,75 138,95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4"/>',bg:'<path d="M110,155 C110,65 290,65 290,155 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M255,155 L365,168 C345,188 265,186 215,160" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><circle cx="200" cy="83" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4"/>'},
+    ml:{title:'🧢 Cap വിദ്യ:',steps:['<b>1:</b> അർദ്ധവൃത്തം വരയ്ക്കുക.','<b>2:</b> മുൻഭാഗം ചേർക്കുക.','<b>3:</b> ബട്ടണും വരയും ചേർക്കുക!'],guide:'<path d="M75,95 C75,42 185,42 185,95 Z" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M165,95 L235,103 C222,115 170,114 140,98" fill="none" stroke="#059669" stroke-width="2.5"/><circle cx="130" cy="52" r="4" fill="#d97706"/><path d="M130,55 Q142,75 138,95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4"/>',bg:'<path d="M110,155 C110,65 290,65 290,155 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M255,155 L365,168 C345,188 265,186 215,160" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><circle cx="200" cy="83" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4"/>'},
+    ta:{title:'🧢 Cap தந்திரம்:',steps:['<b>1:</b> அரைவட்டம் வரைக.','<b>2:</b> முகப்புச் சேர்க்க.','<b>3:</b> பொத்தான் மற்றும் கோடு வரைக!'],guide:'<path d="M75,95 C75,42 185,42 185,95 Z" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M165,95 L235,103 C222,115 170,114 140,98" fill="none" stroke="#059669" stroke-width="2.5"/><circle cx="130" cy="52" r="4" fill="#d97706"/><path d="M130,55 Q142,75 138,95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4"/>',bg:'<path d="M110,155 C110,65 290,65 290,155 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M255,155 L365,168 C345,188 265,186 215,160" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><circle cx="200" cy="83" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4"/>'},
+    pa:{title:'🧢 Cap ਟ੍ਰਿਕ:',steps:['<b>1:</b> ਅੱਧਾ ਚੱਕਰ ਖਿੱਚੋ।','<b>2:</b> ਅੱਗੇ ਦਾ ਹਿੱਸਾ ਜੋੜੋ।','<b>3:</b> ਬਟਨ ਅਤੇ ਲਾਈਨ ਖਿੱਚੋ!'],guide:'<path d="M75,95 C75,42 185,42 185,95 Z" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M165,95 L235,103 C222,115 170,114 140,98" fill="none" stroke="#059669" stroke-width="2.5"/><circle cx="130" cy="52" r="4" fill="#d97706"/><path d="M130,55 Q142,75 138,95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4"/>',bg:'<path d="M110,155 C110,65 290,65 290,155 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M255,155 L365,168 C345,188 265,186 215,160" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><circle cx="200" cy="83" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4"/>'},
+    te: {title:'🧢 Cap ట్రిక్:',steps:['<b>1:</b> అర్ధవృత్తం గీయండి.','<b>2:</b> ముందు భాగం చేర్చండి.','<b>3:</b> బటన్ మరియు గీత గీయండి!'],guide:'<path d="M75,95 C75,42 185,42 185,95 Z" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M165,95 L235,103 C222,115 170,114 140,98" fill="none" stroke="#059669" stroke-width="2.5"/><circle cx="130" cy="52" r="4" fill="#d97706"/><path d="M130,55 Q142,75 138,95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4"/>',bg:'<path d="M110,155 C110,65 290,65 290,155 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M255,155 L365,168 C345,188 265,186 215,160" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><circle cx="200" cy="83" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="4"/>'}
+  },
+  tshirt: {
+    en:{title:'👕 T-Shirt Trick:',steps:['<b>1:</b> Draw a small "U" neck.','<b>2:</b> Draw sleeves on both sides.','<b>3:</b> Draw straight sides and close bottom!'],guide:'<path d="M115,25 Q130,42 145,25" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M115,25 L90,25 L55,52 L72,70 L90,56 L90,115 L170,115 L170,56 L188,70 L205,52 L170,25 L145,25" fill="none" stroke="#4d5bd4" stroke-width="2.5"/>',bg:'<path d="M165,30 Q200,55 235,30 L275,30 L330,72 L305,100 L275,78 L275,180 L125,180 L125,78 L95,100 L70,72 L125,30 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>'},
+    kn:{title:'👕 T-Shirt ಟ್ರಿಕ್:',steps:['<b>1:</b> "U" ಕುತ್ತಿಗೆ ಬಿಡಿಸಿ.','<b>2:</b> ತೋಳುಗಳನ್ನು ಎಳೆಯಿರಿ.','<b>3:</b> ಕೆಳಗೆ ನೇರ ಗೆರೆ ಸೇರಿಸಿ!'],guide:'<path d="M115,25 Q130,42 145,25" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M115,25 L90,25 L55,52 L72,70 L90,56 L90,115 L170,115 L170,56 L188,70 L205,52 L170,25 L145,25" fill="none" stroke="#4d5bd4" stroke-width="2.5"/>',bg:'<path d="M165,30 Q200,55 235,30 L275,30 L330,72 L305,100 L275,78 L275,180 L125,180 L125,78 L95,100 L70,72 L125,30 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>'},
+    hi:{title:'👕 T-Shirt ट्रिक:',steps:['<b>1:</b> "U" गला बनाएं।','<b>2:</b> दोनों तरफ बाजू बनाएं।','<b>3:</b> नीचे लाइन जोड़ दें!'],guide:'<path d="M115,25 Q130,42 145,25" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M115,25 L90,25 L55,52 L72,70 L90,56 L90,115 L170,115 L170,56 L188,70 L205,52 L170,25 L145,25" fill="none" stroke="#4d5bd4" stroke-width="2.5"/>',bg:'<path d="M165,30 Q200,55 235,30 L275,30 L330,72 L305,100 L275,78 L275,180 L125,180 L125,78 L95,100 L70,72 L125,30 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>'},
+    ar:{title:'👕 رسم القميص:',steps:['<b>1:</b> ارسم رقبة U.','<b>2:</b> ارسم الأكمام.','<b>3:</b> أغلق الأسفل!'],guide:'<path d="M115,25 Q130,42 145,25" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M115,25 L90,25 L55,52 L72,70 L90,56 L90,115 L170,115 L170,56 L188,70 L205,52 L170,25 L145,25" fill="none" stroke="#4d5bd4" stroke-width="2.5"/>',bg:'<path d="M165,30 Q200,55 235,30 L275,30 L330,72 L305,100 L275,78 L275,180 L125,180 L125,78 L95,100 L70,72 L125,30 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>'},
+    ml:{title:'👕 T-Shirt വിദ്യ:',steps:['<b>1:</b> "U" കഴുത്ത് വരയ്ക്കുക.','<b>2:</b> കൈകൾ വരയ്ക്കുക.','<b>3:</b> താഴെ ചേർക്കുക!'],guide:'<path d="M115,25 Q130,42 145,25" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M115,25 L90,25 L55,52 L72,70 L90,56 L90,115 L170,115 L170,56 L188,70 L205,52 L170,25 L145,25" fill="none" stroke="#4d5bd4" stroke-width="2.5"/>',bg:'<path d="M165,30 Q200,55 235,30 L275,30 L330,72 L305,100 L275,78 L275,180 L125,180 L125,78 L95,100 L70,72 L125,30 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>'},
+    ta:{title:'👕 T-Shirt தந்திரம்:',steps:['<b>1:</b> "U" கழுத்து வரைக.','<b>2:</b> கைகள் வரைக.','<b>3:</b> கீழே இணைக்க!'],guide:'<path d="M115,25 Q130,42 145,25" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M115,25 L90,25 L55,52 L72,70 L90,56 L90,115 L170,115 L170,56 L188,70 L205,52 L170,25 L145,25" fill="none" stroke="#4d5bd4" stroke-width="2.5"/>',bg:'<path d="M165,30 Q200,55 235,30 L275,30 L330,72 L305,100 L275,78 L275,180 L125,180 L125,78 L95,100 L70,72 L125,30 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>'},
+    pa:{title:'👕 T-Shirt ਟ੍ਰਿਕ:',steps:['<b>1:</b> "U" ਗਲਾ ਬਣਾਓ।','<b>2:</b> ਬਾਹਾਂ ਖਿੱਚੋ।','<b>3:</b> ਹੇਠਾਂ ਜੋੜੋ!'],guide:'<path d="M115,25 Q130,42 145,25" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M115,25 L90,25 L55,52 L72,70 L90,56 L90,115 L170,115 L170,56 L188,70 L205,52 L170,25 L145,25" fill="none" stroke="#4d5bd4" stroke-width="2.5"/>',bg:'<path d="M165,30 Q200,55 235,30 L275,30 L330,72 L305,100 L275,78 L275,180 L125,180 L125,78 L95,100 L70,72 L125,30 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>'},
+    te: {title:'👕 T-Shirt ట్రిక్:',steps:['<b>1:</b> "U" మెడ గీయండి.','<b>2:</b> చేతులు గీయండి.','<b>3:</b> కింద కలపండి!'],guide:'<path d="M115,25 Q130,42 145,25" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M115,25 L90,25 L55,52 L72,70 L90,56 L90,115 L170,115 L170,56 L188,70 L205,52 L170,25 L145,25" fill="none" stroke="#4d5bd4" stroke-width="2.5"/>',bg:'<path d="M165,30 Q200,55 235,30 L275,30 L330,72 L305,100 L275,78 L275,180 L125,180 L125,78 L95,100 L70,72 L125,30 Z" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/>'}
+  },
+  mug: {
+    en:{title:'☕ Mug Trick:',steps:['<b>1:</b> Draw two vertical cup sides.','<b>2:</b> Add a top oval rim.','<b>3:</b> Add a "C" handle!'],guide:'<ellipse cx="120" cy="34" rx="42" ry="10" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M78,34 L78,108 Q120,120 162,108 L162,34" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M162,48 C195,48 195,95 162,95" fill="none" stroke="#059669" stroke-width="3"/>',bg:'<ellipse cx="185" cy="48" rx="65" ry="15" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M120,48 L120,165 Q185,185 250,165 L250,48" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M250,72 C298,72 298,142 250,142" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6"/>'},
+    kn:{title:'☕ Mug ಟ್ರಿಕ್:',steps:['<b>1:</b> ನೇರ ಗೆರೆ ಎಳೆಯಿರಿ.','<b>2:</b> ಅಂಡಾಕಾರ ಬಿಡಿಸಿ.','<b>3:</b> "C" ಹ್ಯಾಂಡಲ್ ಸೇರಿಸಿ!'],guide:'<ellipse cx="120" cy="34" rx="42" ry="10" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M78,34 L78,108 Q120,120 162,108 L162,34" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M162,48 C195,48 195,95 162,95" fill="none" stroke="#059669" stroke-width="3"/>',bg:'<ellipse cx="185" cy="48" rx="65" ry="15" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M120,48 L120,165 Q185,185 250,165 L250,48" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M250,72 C298,72 298,142 250,142" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6"/>'},
+    hi:{title:'☕ Mug ट्रिक:',steps:['<b>1:</b> दो सीधी लाइन बनाएं।','<b>2:</b> ऊपर अंडाकार बनाएं।','<b>3:</b> "C" हैंडल जोड़ें!'],guide:'<ellipse cx="120" cy="34" rx="42" ry="10" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M78,34 L78,108 Q120,120 162,108 L162,34" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M162,48 C195,48 195,95 162,95" fill="none" stroke="#059669" stroke-width="3"/>',bg:'<ellipse cx="185" cy="48" rx="65" ry="15" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M120,48 L120,165 Q185,185 250,165 L250,48" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M250,72 C298,72 298,142 250,142" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6"/>'},
+    ar:{title:'☕ رسم الكوب:',steps:['<b>1:</b> ارسم خطين.','<b>2:</b> ارسم الشكل البيضاوي.','<b>3:</b> أضف المقبض C!'],guide:'<ellipse cx="120" cy="34" rx="42" ry="10" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M78,34 L78,108 Q120,120 162,108 L162,34" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M162,48 C195,48 195,95 162,95" fill="none" stroke="#059669" stroke-width="3"/>',bg:'<ellipse cx="185" cy="48" rx="65" ry="15" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M120,48 L120,165 Q185,185 250,165 L250,48" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M250,72 C298,72 298,142 250,142" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6"/>'},
+    ml:{title:'☕ Mug വിദ്യ:',steps:['<b>1:</b> വരകൾ വരയ്ക്കുക.','<b>2:</b> ഓവൽ വരയ്ക്കുക.','<b>3:</b> ഹാൻഡിൽ ചേർക്കുക!'],guide:'<ellipse cx="120" cy="34" rx="42" ry="10" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M78,34 L78,108 Q120,120 162,108 L162,34" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M162,48 C195,48 195,95 162,95" fill="none" stroke="#059669" stroke-width="3"/>',bg:'<ellipse cx="185" cy="48" rx="65" ry="15" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M120,48 L120,165 Q185,185 250,165 L250,48" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M250,72 C298,72 298,142 250,142" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6"/>'},
+    ta:{title:'☕ Mug தந்திரம்:',steps:['<b>1:</b> கோடுகள் வரைக.','<b>2:</b> நீள்வட்டம் வரைக.','<b>3:</b> கைப்பிடி சேர்க்க!'],guide:'<ellipse cx="120" cy="34" rx="42" ry="10" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M78,34 L78,108 Q120,120 162,108 L162,34" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M162,48 C195,48 195,95 162,95" fill="none" stroke="#059669" stroke-width="3"/>',bg:'<ellipse cx="185" cy="48" rx="65" ry="15" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M120,48 L120,165 Q185,185 250,165 L250,48" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M250,72 C298,72 298,142 250,142" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6"/>'},
+    pa:{title:'☕ Mug ਟ੍ਰਿਕ:',steps:['<b>1:</b> ਲਾਈਨਾਂ ਖਿੱਚੋ।','<b>2:</b> ਅੰਡਾਕਾਰ ਬਣਾਓ।','<b>3:</b> ਹੈਂਡਲ ਜੋੜੋ!'],guide:'<ellipse cx="120" cy="34" rx="42" ry="10" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M78,34 L78,108 Q120,120 162,108 L162,34" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M162,48 C195,48 195,95 162,95" fill="none" stroke="#059669" stroke-width="3"/>',bg:'<ellipse cx="185" cy="48" rx="65" ry="15" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M120,48 L120,165 Q185,185 250,165 L250,48" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M250,72 C298,72 298,142 250,142" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6"/>'},
+    te: {title:'☕ Mug ట్రిక్:',steps:['<b>1:</b> గీతలు గీయండి.','<b>2:</b> అండాకారం గీయండి.','<b>3:</b> హ్యాండిల్ చేర్చండి!'],guide:'<ellipse cx="120" cy="34" rx="42" ry="10" fill="none" stroke="#d97706" stroke-width="2.5"/><path d="M78,34 L78,108 Q120,120 162,108 L162,34" fill="none" stroke="#4d5bd4" stroke-width="2.5"/><path d="M162,48 C195,48 195,95 162,95" fill="none" stroke="#059669" stroke-width="3"/>',bg:'<ellipse cx="185" cy="48" rx="65" ry="15" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M120,48 L120,165 Q185,185 250,165 L250,48" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6"/><path d="M250,72 C298,72 298,142 250,142" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6"/>'}
+  }
+};
+
+let curLang = 'en', curScene = 'sunriver', curObj = 'cap';
+let c1 = 'red', c2 = 'yellow', fillHex = '#fde047', fillKey = 'yellow';
+let padTool = 'pencil', guideOn = true, isDrawing = false;
+
+const HEX = { red:'#ef4444', yellow:'#eab308', blue:'#2563eb', white:'#ffffff' };
+const MIX = {
+  'red+yellow': { hex:'#f97316', key:'orange' },
+  'yellow+red': { hex:'#f97316', key:'orange' },
+  'blue+yellow': { hex:'#16a34a', key:'green' },
+  'yellow+blue': { hex:'#16a34a', key:'green' },
+  'red+blue': { hex:'#7c3aed', key:'dark' },
+  'blue+red': { hex:'#7c3aed', key:'dark' },
+  'red+white': { hex:'#f472b6', key:'red' },
+  'white+red': { hex:'#f472b6', key:'red' },
+  'blue+white': { hex:'#38bdf8', key:'blue' },
+  'white+blue': { hex:'#38bdf8', key:'blue' }
+};
+
+function showPage(num){
+  [0,1,2,3,4].forEach(n => {
+    $('page' + n).classList.toggle('active', n === Number(num));
+    $('navTab' + n).classList.toggle('active', n === Number(num));
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateMixer(){
+  const cols = BASE_COLS[curLang] || BASE_COLS.en;
+  $('labCircle1').style.background = HEX[c1];
+  $('labCircle2').style.background = HEX[c2];
+  $('labName1').textContent = cols[c1];
+  $('labName2').textContent = cols[c2];
+  const m = MIX[c1 + '+' + c2];
+  if(m){
+    $('labResultCircle').style.background = m.hex;
+    $('labResultTitle').textContent = cols[m.key] || cols[c1];
+  }else{
+    $('labResultCircle').style.background = HEX[c1];
+    $('labResultTitle').textContent = cols[c1];
+  }
+}
+
+function pickMix(slot, k){
+  if(slot === 1) c1 = k;
+  else c2 = k;
+  updateMixer();
+}
+
+function chooseFill(hex, key){
+  fillHex = hex;
+  fillKey = key;
+  const lbl = (BASE_COLS[curLang] || BASE_COLS.en)[key] || key;
+  $('lvl1CurrentColorBadge').style.background = hex;
+  $('lvl1CurrentColorBadge').style.color = (hex === '#fde047') ? '#1e293b' : '#ffffff';
+  $('lvl1CurrentColorBadge').textContent = lbl;
+}
+
+function paintEl(el){
+  el.setAttribute('fill', fillHex);
+  const lbl = (BASE_COLS[curLang] || BASE_COLS.en)[fillKey] || fillKey;
+  $('lvl1Msg').textContent = '✅ ' + lbl;
+}
+
+function clearFillShapes(){
+  $('page3').querySelectorAll('circle, rect, polygon').forEach(el => {
+    if(el.hasAttribute('onclick') && el.getAttribute('onclick').includes('paintEl')){
+      el.setAttribute('fill', '#ffffff');
+    }
+  });
+}
+
+function changeArtScene(sc){
+  curScene = sc;
+  const t = LANG[curLang] || LANG.en;
+  const plain = $('lvl1PlainBox'), sample = $('lvl1SampleBox'), student = $('lvl1StudentBox');
+  const s1c = $('shape1Circle'), s1r = $('shape1Roof'), s1s = $('shape1Sail');
+  const s2rv = $('shape2River'), s2tr = $('shape2Tree'), s2bt = $('shape2Boat');
+  [s1c, s1r, s1s, s2rv, s2tr, s2bt].forEach(el => el.style.display = 'none');
+
+  if(sc === 'house'){
+    $('d1Lbl').textContent = t.sh1Roof; $('d2Lbl').textContent = t.sh2Tree;
+    s1r.style.display = 'block'; s2tr.style.display = 'block';
+    plain.innerHTML = '<rect x="0" y="0" width="260" height="86" fill="#fff" stroke="#64748b"/><polygon points="110,30 65,62 155,62" fill="#fff" stroke="#334155" stroke-width="1.8"/><rect x="75" y="62" width="70" height="34" fill="#fff" stroke="#334155" stroke-width="1.8"/><circle cx="205" cy="56" r="20" fill="#fff" stroke="#334155" stroke-width="1.8"/><rect x="0" y="86" width="260" height="34" fill="#fff" stroke="#334155"/>';
+    sample.innerHTML = '<rect x="0" y="0" width="260" height="86" fill="#38bdf8"/><polygon points="110,30 65,62 155,62" fill="#dc2626"/><rect x="75" y="62" width="70" height="34" fill="#fde047"/><circle cx="205" cy="56" r="20" fill="#16a34a"/><rect x="0" y="86" width="260" height="34" fill="#15803d"/>';
+    student.innerHTML = '<rect onclick="paintEl(this)" x="0" y="0" width="260" height="86" fill="#fff" stroke="#64748b" style="cursor:pointer"/><polygon onclick="paintEl(this)" points="110,30 65,62 155,62" fill="#fff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/><rect onclick="paintEl(this)" x="75" y="62" width="70" height="34" fill="#fff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/><circle onclick="paintEl(this)" cx="205" cy="56" r="20" fill="#fff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/><rect onclick="paintEl(this)" x="0" y="86" width="260" height="34" fill="#fff" stroke="#334155" style="cursor:pointer"/>';
+  }else if(sc === 'boat'){
+    $('d1Lbl').textContent = t.sh1Sail; $('d2Lbl').textContent = t.sh2Boat;
+    s1s.style.display = 'block'; s2bt.style.display = 'block';
+    plain.innerHTML = '<rect x="0" y="0" width="260" height="76" fill="#fff" stroke="#64748b"/><polygon points="130,20 95,68 165,68" fill="#fff" stroke="#334155" stroke-width="1.8"/><polygon points="80,70 180,70 162,90 98,90" fill="#fff" stroke="#334155" stroke-width="1.8"/><rect x="0" y="76" width="260" height="44" fill="#fff" stroke="#334155"/>';
+    sample.innerHTML = '<rect x="0" y="0" width="260" height="76" fill="#fde047"/><rect x="0" y="76" width="260" height="44" fill="#0284c7"/><polygon points="130,20 95,68 165,68" fill="#f97316"/><polygon points="80,70 180,70 162,90 98,90" fill="#7c2d12"/>';
+    student.innerHTML = '<rect onclick="paintEl(this)" x="0" y="0" width="260" height="76" fill="#fff" stroke="#64748b" style="cursor:pointer"/><rect onclick="paintEl(this)" x="0" y="76" width="260" height="44" fill="#fff" stroke="#334155" style="cursor:pointer"/><polygon onclick="paintEl(this)" points="130,20 95,68 165,68" fill="#fff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/><polygon onclick="paintEl(this)" points="80,70 180,70 162,90 98,90" fill="#fff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/>';
+  }else{
+    $('d1Lbl').textContent = t.sh1Sun; $('d2Lbl').textContent = t.sh2Riv;
+    s1c.style.display = 'block'; s2rv.style.display = 'block';
+    plain.innerHTML = '<rect x="0" y="0" width="260" height="82" fill="#fff" stroke="#64748b"/><circle cx="130" cy="46" r="15" fill="#fff" stroke="#334155" stroke-width="1.8"/><polygon points="0,82 70,34 140,82" fill="#fff" stroke="#334155" stroke-width="1.8"/><polygon points="120,82 190,40 260,82" fill="#fff" stroke="#334155" stroke-width="1.8"/><rect x="0" y="82" width="260" height="38" fill="#fff" stroke="#334155"/>';
+    sample.innerHTML = '<rect x="0" y="0" width="260" height="82" fill="#f97316"/><circle cx="130" cy="46" r="15" fill="#fde047"/><polygon points="0,82 70,34 140,82" fill="#334155"/><polygon points="120,82 190,40 260,82" fill="#475569"/><rect x="0" y="82" width="260" height="38" fill="#0284c7"/>';
+    student.innerHTML = '<rect onclick="paintEl(this)" x="0" y="0" width="260" height="82" fill="#ffffff" stroke="#64748b" style="cursor:pointer"/><circle onclick="paintEl(this)" cx="130" cy="46" r="15" fill="#ffffff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/><polygon onclick="paintEl(this)" points="0,82 70,34 140,82" fill="#ffffff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/><polygon onclick="paintEl(this)" points="120,82 190,40 260,82" fill="#ffffff" stroke="#334155" stroke-width="1.8" style="cursor:pointer"/><rect onclick="paintEl(this)" x="0" y="82" width="260" height="38" fill="#ffffff" stroke="#334155" style="cursor:pointer"/>';
+  }
+}
+
+function updateTrick(){
+  const d = (TRICK[curObj] && (TRICK[curObj][curLang] || TRICK[curObj].en));
+  $('trickHeading').textContent = d.title;
+  $('trickStepsList').innerHTML = d.steps.map(s => '<li>' + s + '</li>').join('');
+  $('trickGuideSvg').innerHTML = d.guide;
+  $('padGuideOverlay').innerHTML = d.bg;
+}
+
+function setTrickObj(obj){
+  curObj = obj;
+  updateTrick();
+  clearPadCanvas();
+}
+
+function setPadTool(tool){
+  padTool = tool;
+  ['btnPadPencil', 'btnPadBrush', 'btnPadEraser'].forEach(id => {
+    const b = $(id);
+    b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1';
+  });
+  const activeId = tool === 'brush' ? 'btnPadBrush' : (tool === 'eraser' ? 'btnPadEraser' : 'btnPadPencil');
+  $(activeId).style.background = '#4d5bd4';
+  $(activeId).style.color = '#fff';
+  $(activeId).style.borderColor = '#4d5bd4';
+}
+
+function togglePadGuide(){
+  guideOn = !guideOn;
+  $('padGuideOverlay').style.display = guideOn ? 'block' : 'none';
+  $('btnPadGuide').textContent = guideOn ? LANG[curLang].guideOn : LANG[curLang].guideOff;
+}
+
+function clearPadCanvas(){
+  const cvs = $('studentDrawCanvas');
+  if(cvs) cvs.getContext('2d').clearRect(0, 0, cvs.width, cvs.height);
+}
+
+function setBookLang(lang){
+  curLang = lang;
+  document.documentElement.lang = lang;
+  const isRtl = (lang === 'ar');
+  document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+  document.body.style.textAlign = isRtl ? 'right' : 'left';
+
+  const t = LANG[lang] || LANG.en;
+  const cols = BASE_COLS[lang] || BASE_COLS.en;
+
+  $('navTab0').textContent = t.tab0;
+  $('navTab1').textContent = t.tab1;
+  $('navTab2').textContent = t.tab2;
+  $('navTab3').textContent = t.tab3;
+  $('navTab4').textContent = t.tab4;
+
+  $('covLangTitle').textContent = t.covLangTitle;
+  $('btnOpenBook').textContent = t.btnOpenBook;
+
+  const langCodes = ['en','kn','hi','ar','ml','ta','pa','te'];
+  langCodes.forEach(k => {
+    const cap = k.charAt(0).toUpperCase() + k.slice(1);
+    const b1 = $('btnLang' + cap);
+    const b2 = $('btnLang' + cap + '2');
+    if(b1) b1.classList.toggle('active-lang', k === lang);
+    if(b2) b2.classList.toggle('active-lang', k === lang);
+  });
+
+  $('lblLangBar').textContent = t.langBar;
+  $('p1Tag').textContent = t.p1Tag;
+  $('p1Num').textContent = t.p1Num;
+  $('p1Title').textContent = t.p1Title;
+  $('p1Intro').textContent = t.p1Intro;
+  $('c1Badge').textContent = t.c1Badge; $('c1Head').textContent = t.c1Head; $('c1Desc').textContent = t.c1Desc;
+  $('c2Badge').textContent = t.c2Badge; $('c2Head').textContent = t.c2Head; $('c2Desc').textContent = t.c2Desc;
+  $('c3Badge').textContent = t.c3Badge; $('c3Head').textContent = t.c3Head; $('c3Desc').textContent = t.c3Desc;
+  $('c4Badge').textContent = t.c4Badge; $('c4Head').textContent = t.c4Head; $('c4Desc').textContent = t.c4Desc;
+
+  $('p2Tag').textContent = t.p2Tag;
+  $('p2Title').textContent = t.p2Title;
+  $('p2Sub').textContent = t.p2Sub;
+  $('pick1Lbl').textContent = t.pick1;
+  $('pick2Lbl').textContent = t.pick2;
+  $('newColLbl').textContent = t.newCol;
+
+  document.querySelectorAll('[data-col-key]').forEach(btn => {
+    const k = btn.dataset.colKey;
+    if(cols[k]) btn.textContent = cols[k];
+  });
+
+  $('p3Tag').textContent = t.p3Tag;
+  $('changeArtLbl').textContent = t.changeArt;
+  $('btnSc1').textContent = t.sc1;
+  $('btnSc2').textContent = t.sc2;
+  $('btnSc3').textContent = t.sc3;
+  $('plainLbl').textContent = t.plainLbl;
+  $('sampleLbl').textContent = t.sampleLbl;
+  $('fullPicLbl').textContent = t.fullPicLbl;
+  $('pFillOrange').textContent = cols.orange;
+  $('pFillYellow').textContent = cols.yellow;
+  $('pFillBlue').textContent = cols.blue;
+  $('pFillGreen').textContent = cols.green;
+  $('pFillRed').textContent = cols.red;
+  $('pFillDark').textContent = cols.dark;
+  $('clearLvl1Btn').textContent = t.clearBtn;
+  $('lvl1Msg').textContent = t.p3Hint;
+  $('lvl1CurrentColorBadge').textContent = cols[fillKey] || cols.yellow;
+
+  if(curScene === 'house'){ $('d1Lbl').textContent = t.sh1Roof; $('d2Lbl').textContent = t.sh2Tree; }
+  else if(curScene === 'boat'){ $('d1Lbl').textContent = t.sh1Sail; $('d2Lbl').textContent = t.sh2Boat; }
+  else{ $('d1Lbl').textContent = t.sh1Sun; $('d2Lbl').textContent = t.sh2Riv; }
+
+  $('p4Tag').textContent = t.p4Tag;
+  $('changeObjLbl').textContent = t.changeObj;
+  $('btnObjCap').textContent = t.objCap;
+  $('btnObjShirt').textContent = t.objShirt;
+  $('btnObjMug').textContent = t.objMug;
+  $('padHeader').textContent = t.padHeader;
+  $('btnPadGuide').textContent = guideOn ? t.guideOn : t.guideOff;
+  $('btnPadClear').textContent = t.clearPad;
+  $('padTip').textContent = t.padTip;
+
+  updateMixer();
+  updateTrick();
+}
+
+const padCvs = $('studentDrawCanvas');
+if(padCvs){
+  const ctx = padCvs.getContext('2d');
+  function pt(evt){
+    const r = padCvs.getBoundingClientRect();
+    return {
+      x: (evt.clientX - r.left) * (padCvs.width / r.width),
+      y: (evt.clientY - r.top) * (padCvs.height / r.height)
+    };
+  }
+  padCvs.addEventListener('pointerdown', evt => {
+    isDrawing = true;
+    const p = pt(evt);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if(padTool === 'eraser'){
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineWidth = 18;
+    }else if(padTool === 'brush'){
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = '#1e3a8a';
+      ctx.lineWidth = 6.5;
+    }else{
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+    }
+  });
+  padCvs.addEventListener('pointermove', evt => {
+    if(!isDrawing) return;
+    const p = pt(evt);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  });
+  window.addEventListener('pointerup', () => { isDrawing = false; });
+}
+</script>
+</body>
+</html>
